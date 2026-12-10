@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers（静的アセットのみ）の設定。ビルド不要。
+  "name": "css-animation-playground",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    // リポジトリ直下をそのまま配信する（除外は .assetsignore）
+    "directory": "."
+  }
+}
