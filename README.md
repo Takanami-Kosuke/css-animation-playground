@@ -17,6 +17,17 @@ js/tooltip.js       ツールチップ表示
 js/ui.js            DOM 生成・クリップボードコピーなどの補助関数
 ```
 
+## Cloudflare Workers への自動デプロイ
+
+`wrangler.jsonc` で、リポジトリ直下を静的アセットとして配信する Worker を定義しています（ビルド不要）。配信しないファイルは `.assetsignore` に書きます。
+
+初回だけ Cloudflare ダッシュボードで次の設定をします。
+
+1. Workers & Pages → 作成 → 「Git リポジトリをインポート」で GitHub のこのリポジトリを選ぶ
+2. ビルドコマンドは空欄、デプロイコマンドは既定の `npx wrangler deploy` のまま保存してデプロイ
+
+以降は `main` へ push するたびに自動で再デプロイされます。プルリクエストにはプレビュー URL が付きます。
+
 ## レンタルサーバーへの公開手順
 
 1. このフォルダの中身（`index.html`、`css/`、`js/`）を、フォルダ構成を保ったまま FTP などで公開ディレクトリ（例: `public_html/` や `public_html/animation/`）にアップロードします。
